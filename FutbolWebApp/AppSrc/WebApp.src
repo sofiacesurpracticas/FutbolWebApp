@@ -88,6 +88,17 @@ Object oWebApp is a cWebApp
                                 Send NavigatePath
                         End_Procedure
                     End_Object
+
+                    Object oVistadeseleccindeposicionesItem1 is a cWebMenuItem
+                        Set psCaption to "Vista de selección de posiciones"
+
+                        WebRegisterPath ntNavigateBegin oSelectPosicion
+
+                        Procedure OnClick
+                            Forward Send OnClick
+                                Send NavigatePath
+                        End_Procedure
+                    End_Object
                 End_Object
 
                 Object oSignOut_itm is a cWebMenuItem
@@ -177,6 +188,8 @@ Object oWebApp is a cWebApp
     Use ZoomEntrenador.wo
     Use SelectJugador.wo
     Use ZoomJugador.wo
+    Use SelectPosicion.wo
+    Use ZoomPosicion.wo
     Set phoDefaultView to oDashboard
     
     // Hide the header panel for users that are not logged in.
