@@ -2,6 +2,17 @@
 <DataDictionaryList xmlns="http://www.dataaccess.com/VisualDataFlex/2008/DataDictionaryList/">
 	<Tables>
 		<Table>
+			<tableNumber>2</tableNumber>
+			<tableName>equipo</tableName>
+			<DDClasses>
+				<DDClass>
+					<className>cequipoDataDictionary</className>
+					<classFile>cequipoDataDictionary.dd</classFile>
+					<preferred>true</preferred>
+				</DDClass>
+			</DDClasses>
+		</Table>
+		<Table>
 			<tableNumber>4</tableNumber>
 			<tableName>liga</tableName>
 			<DDClasses>
