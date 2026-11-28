@@ -6,3 +6,5 @@ FutbolWebApp/Data/DFConnId.ini
 *.dep
 *.cch
 *.manifest
+FutbolWebApp/IdeSrc/*.dsk
+FutbolWebApp/IdeSrc/*.mtd
