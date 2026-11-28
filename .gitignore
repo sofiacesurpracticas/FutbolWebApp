@@ -1,0 +1,10 @@
+FutbolWebApp/Data/DFConnId.ini
+*.log
+*.exe
+*.dbg
+*.prn
+*.dep
+*.cch
+*.manifest
+FutbolWebApp/IdeSrc/*.dsk
+FutbolWebApp/IdeSrc/*.mtd
