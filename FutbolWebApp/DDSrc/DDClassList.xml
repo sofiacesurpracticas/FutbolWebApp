@@ -24,6 +24,17 @@
 			</DDClasses>
 		</Table>
 		<Table>
+			<tableNumber>3</tableNumber>
+			<tableName>jugador</tableName>
+			<DDClasses>
+				<DDClass>
+					<className>cjugadorDataDictionary</className>
+					<classFile>cjugadorDataDictionary.dd</classFile>
+					<preferred>true</preferred>
+				</DDClass>
+			</DDClasses>
+		</Table>
+		<Table>
 			<tableNumber>4</tableNumber>
 			<tableName>liga</tableName>
 			<DDClasses>
