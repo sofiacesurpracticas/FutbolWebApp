@@ -7,7 +7,7 @@ Use cWebPanel.pkg
 Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebForm.pkg
-
+Use SelectEquipo.wo
 Use cligaDataDictionary.dd
 
 Object oZoomLiga is a cWebView
@@ -113,8 +113,30 @@ Object oZoomLiga is a cWebView
             End_Procedure
 
         End_Object 
-    End_Object 
+        
+        Object oEquiposBtn is a cWebMenuItem
+            Set psCaption to "Equipos"
 
+            WebRegisterPath ntNavigateForward oSelectEquipo
+
+            Procedure OnClick
+                Send NavigatePath
+            End_Procedure
+
+                End_Object 
+
+        Object oEquiposFichaBtn is a cWebMenuItem
+            Set psCaption to "Equipos (en ficha)"
+
+            WebRegisterPath ntNavigateForward oZoomLigaEquipos
+
+            Procedure OnClick
+                Send NavigatePath
+            End_Procedure
+
+        End_Object 
+    End_Object
+    
     Procedure SetActionButtons
         tWebNavigateData NavigateData
         Boolean bHasRecord

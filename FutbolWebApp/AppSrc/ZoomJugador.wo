@@ -7,7 +7,7 @@ Use cWebPanel.pkg
 Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebForm.pkg
-
+Use SelectPosicion.wo
 Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
 Use cjugadorDataDictionary.dd
@@ -130,9 +130,19 @@ Object oZoomJugador is a cWebView
                 Send RefreshRecord
             End_Procedure
 
-        End_Object 
-    End_Object 
+                End_Object
 
+        Object oPosicionesBtn is a cWebMenuItem
+            Set psCaption to "Posiciones"
+
+            WebRegisterPath ntNavigateForward oSelectPosicion
+
+            Procedure OnClick
+                Send NavigatePath
+            End_Procedure
+
+        End_Object
+    End_Object
     Procedure SetActionButtons
         tWebNavigateData NavigateData
         Boolean bHasRecord
