@@ -10,6 +10,9 @@ Class centrenadorDataDictionary is a DataDictionary
         Set Main_File to entrenador.File_Number
 
         Set Add_Server_File to equipo.File_Number
+        
+                // Un entrenador puede quedarse sin equipo (para el botón Despedir)
+        Set ParentNullAllowed equipo.File_Number to True
 
         Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
@@ -29,4 +32,12 @@ Class centrenadorDataDictionary is a DataDictionary
         
     End_Procedure
 
+    Procedure Save_Main_File
+        // Si el entrenador no tiene equipo (0), guardar NULL en EquipoID
+        If (entrenador.EquipoID = 0) Begin
+            Set_Attribute DF_FIELD_IS_NULL of entrenador.File_Number 5 to True
+        End
+        Forward Send Save_Main_File
+    End_Procedure
+    
 End_Class
