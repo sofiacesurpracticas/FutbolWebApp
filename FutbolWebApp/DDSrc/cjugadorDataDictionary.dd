@@ -3,6 +3,11 @@
 Open jugador
 Open equipo
 
+Object oNacionJugador_Table is a CodeValidationTable
+    Set Type_Value to "NACION"
+    Set Allow_Blank_State to True
+End_Object
+
 Class cjugadorDataDictionary is a DataDictionary
     
     Procedure Construct_Object
@@ -16,6 +21,20 @@ Class cjugadorDataDictionary is a DataDictionary
         Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
 
+        // Clave primaria protegida
+        Set Key_Field_State Field jugador.ID to True
+
+        // Nombre y apellido no modificables
+        Set Field_Option Field jugador.Nombre DD_NOENTER to True
+        Set Field_Option Field jugador.Apellido DD_NOENTER to True
+
+        // Campos NOT NULL requeridos
+        Set Field_Option Field jugador.Nombre DD_REQUIRED to True
+        Set Field_Option Field jugador.Apellido DD_REQUIRED to True
+        
+                // Nacionalidad: lista de valores de CODEMAST (tipo NACION)
+        Set Field_Value_Table Field jugador.Nacionalidad to oNacionJugador_Table
+        
     End_Procedure
 
 End_Class

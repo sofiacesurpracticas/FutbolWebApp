@@ -64,7 +64,7 @@ Object oZoomEntrenador is a cWebView
             Set psLabel to "Apellido"
         End_Object 
 
-        Object oentrenadorNacionalidad is a cWebForm
+                Object oentrenadorNacionalidad is a cWebCombo
             Entry_Item entrenador.Nacionalidad
             Set piColumnSpan to 8
             Set piColumnIndex to 0
@@ -80,8 +80,7 @@ Object oZoomEntrenador is a cWebView
             Set psLabel to "EquipoID"
             Set pbPromptButton to True
 
-// ToDo: Fill in the from-child parent Select view object name for navigate forward
-//            WebRegisterPath ntNavigateForward oSelectView
+            WebRegisterPath ntNavigateForward oSelectEquipo
 
             Procedure OnPrompt
                 Send NavigatePath
@@ -131,6 +130,16 @@ Object oZoomEntrenador is a cWebView
             End_Procedure
 
         End_Object 
+                Object oDespedirBtn is a cWebMenuItem
+            Set psCaption to "Despedir"
+
+            Procedure OnClick
+                // Vaciar el equipo (DD padre) y guardar el entrenador sin equipo
+                Send Clear of oequipo_DD
+                Send Request_Save
+            End_Procedure
+
+        End_Object
     End_Object 
 
     Procedure SetActionButtons

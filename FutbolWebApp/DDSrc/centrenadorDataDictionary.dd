@@ -3,6 +3,11 @@
 Open entrenador
 Open equipo
 
+Object oNacionEntrenador_Table is a CodeValidationTable
+    Set Type_Value to "NACION"
+    Set Allow_Blank_State to True
+End_Object
+
 Class centrenadorDataDictionary is a DataDictionary
     
     Procedure Construct_Object
@@ -10,12 +15,37 @@ Class centrenadorDataDictionary is a DataDictionary
         Set Main_File to entrenador.File_Number
 
         Set Add_Server_File to equipo.File_Number
+        
+                // Un entrenador puede quedarse sin equipo (para el botón Despedir)
+        Set ParentNullAllowed equipo.File_Number to True
 
         Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
         Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
 
+        // Clave primaria protegida
+        Set Key_Field_State Field entrenador.ID to True
+
+        // Nombre y apellido no modificables
+        Set Field_Option Field entrenador.Nombre DD_NOENTER to True
+        Set Field_Option Field entrenador.Apellido DD_NOENTER to True
+
+        // Campos NOT NULL requeridos
+        Set Field_Option Field entrenador.Nombre DD_REQUIRED to True
+        Set Field_Option Field entrenador.Apellido DD_REQUIRED to True
+        
+                // Nacionalidad: lista de valores de CODEMAST (tipo NACION)
+        Set Field_Value_Table Field entrenador.Nacionalidad to oNacionEntrenador_Table
+        
     End_Procedure
 
+    Procedure Save_Main_File
+        // Si el entrenador no tiene equipo (0), guardar NULL en EquipoID
+        If (entrenador.EquipoID = 0) Begin
+            Set_Attribute DF_FIELD_IS_NULL of entrenador.File_Number 5 to True
+        End
+        Forward Send Save_Main_File
+    End_Procedure
+    
 End_Class
