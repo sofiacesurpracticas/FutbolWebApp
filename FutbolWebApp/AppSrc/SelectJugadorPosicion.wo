@@ -1,0 +1,165 @@
+﻿// D:\FutbolWebPractica\FutbolWebApp\AppSrc\SelectJugadorPosicion.wo
+// Seleccion de posiciones de un jugador
+//
+
+Use cWebView.pkg
+Use cWebList.pkg
+Use cWebMenuGroup.pkg
+Use cWebMenuItem.pkg
+Use cWebColumnButton.pkg
+Use cWebColumn.pkg
+Use cjugadorDataDictionary.dd
+Use cjugadorposicionDataDictionary.dd
+
+Use cposicionDataDictionary.dd
+
+Object oSelectJugadorPosicion is a cWebView
+    Set psCaption to "Seleccion de posiciones de un jugador"
+    Set peWebViewStyle to wvsDrilldown
+    Set peViewType to vtSelect
+    Set piColumnCount to 12
+    Set pbShowCaption to False
+    Set piMaxWidth to 1024
+
+        Object ojugador_DD is a cjugadorDataDictionary
+    End_Object
+
+    Object oposicion_DD is a cposicionDataDictionary
+    End_Object
+
+    Object ojugadorposicion_DD is a cjugadorposicionDataDictionary
+        Set DDO_Server to ojugador_DD
+        Set DDO_Server to oposicion_DD
+       Set Constrain_File to jugador.File_Number
+    End_Object
+
+              Set Main_DD to oposicion_DD
+    Set Server  to oposicion_DD
+
+    Object oList is a cWebList
+                Set Server to oposicion_DD
+        Set piColumnSpan to 0
+        Set psCSSClass to "MobileList"
+        Set pbServerOnRowClick to True
+        Set pbFillHeight to True
+                Set piMinHeight to 200
+        Set pbShowHeader to False
+        Set piSortColumn to 0
+
+        Object oposicionNombre is a cWebColumn
+            Entry_Item posicion.Nombre
+            Set psCaption to "Todas las posiciones"
+            Set piWidth to 500
+        End_Object 
+
+        Object oDetailButton is a cWebColumnButton
+            Set psCaption to "btn"
+            Set piWidth to 45
+            Set pbFixedWidth to True
+            Set pbResizable to False
+            Set piListRowSpan to 1
+            Set psBtnCssClass to "WebButtonIcon WebIcon_Info"
+            Set peAlign to alignRight
+
+// ToDo: Fill in the from-main Zoom view object name for navigate forward
+//            WebRegisterPath ntNavigateForward oZoomView
+
+            Procedure OnClick
+                Send NavigatePath
+            End_Procedure
+
+            Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
+                Move True to NavigateData.bReadOnly
+            End_Procedure
+
+        End_Object 
+
+// ToDo: Fill in the from-parent child Select view object name for navigate forward
+//        WebRegisterPath ntNavigateForward oSelectView
+
+                Procedure OnRowClick String sRowId
+            // al pulsar una fila, esa posicion queda como registro actual de oposicion_DD
+        End_Procedure
+
+        Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
+            Move True to NavigateData.bReadOnly
+        End_Procedure
+
+    End_Object 
+
+       Object oListJugador is a cWebList
+        Set Server to ojugadorposicion_DD
+        Set piColumnSpan to 12
+        Set psCSSClass to "MobileList"
+        Set pbFillHeight to True
+        Set pbShowHeader to False
+        Set piMinHeight to 200
+        Set pbServerOnRowClick to True
+
+        Object ojpPosicionNombre is a cWebColumn
+            Entry_Item posicion.Nombre
+            Set psCaption to "Posiciones del jugador"
+            Set piWidth to 500
+        End_Object
+       End_Object
+       
+    Object oActionGroup is a cWebMenuGroup
+
+        Object oSearch is a cWebMenuItem
+            Set psCSSClass to "WebPromptMenuItem"
+            Set psCaption to "Search"
+
+            Procedure OnClick
+                Send Search of oList
+            End_Procedure
+
+        End_Object 
+                Object oAnadirBtn is a cWebMenuItem
+            Set psCaption to "Anadir posicion"
+
+            Procedure OnClick
+                // la logica la completamos en el siguiente paso
+            End_Procedure
+        End_Object
+
+        Object oBorrarBtn is a cWebMenuItem
+            Set psCaption to "Borrar posicion"
+
+            Procedure OnClick
+                // la logica la completamos en el siguiente paso
+            End_Procedure
+        End_Object
+    End_Object 
+
+        Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+        Handle hoJugadorDD
+        RowID riJugador
+
+        Get Server of hoInvokingView to hoJugadorDD
+        Get CurrentRowId of hoJugadorDD to riJugador
+        Send FindByRowId of ojugador_DD jugador.File_Number riJugador
+        Send Rebuild_Constraints of ojugadorposicion_DD
+
+        WebSet pbRender of oDetailButton to False
+
+        Case Begin
+            Case (NavigateData.eNavigateType = nfFromParent)
+                // If from parent, this is a constrained drill down
+                Case Break
+
+            Case (NavigateData.eNavigateType = nfFromChild)
+                // If from child, this is a probably a parent lookup from a Zoom
+                Case Break
+
+            Case (NavigateData.eNavigateType = nfFromMain)
+                // If from main, this is a probably a main-file lookup from a Zoom
+                Case Break
+
+            Case Else // must be nfUndefined
+                // This may be the start of a drilldown query or this may be used for some kind of custom query.
+
+        Case End
+
+    End_Procedure
+
+End_Object
